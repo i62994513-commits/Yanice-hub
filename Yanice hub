@@ -1,0 +1,37 @@
+-- =================================================================
+--      YANICE HUB - BROOKHAVEN SECURE LOADER & SCANNER
+-- =================================================================
+
+-- 1. Le scanner en arrière-plan (transforme Ice Hub en Yanice Hub en direct)
+task.spawn(function()
+    while true do
+        pcall(function()
+            for _, zoneGui in pairs({game:GetService("CoreGui"), game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")}) do
+                for _, objet in pairs(zoneGui:GetDescendants()) do
+                    if objet:IsA("TextLabel") or objet:IsA("TextButton") then
+                        if string.find(objet.Text, "Ice Hub") or string.find(objet.Text, "IceHub") or string.find(objet.Text, "NewIceHub") then
+                            objet.Text = string.gsub(objet.Text, "NewIceHub", "Yanice Hub")
+                            objet.Text = string.gsub(objet.Text, "Ice Hub", "Yanice Hub")
+                            objet.Text = string.gsub(objet.Text, "IceHub", "Yanice Hub")
+                        end
+                    end
+                end
+            end
+        end)
+        task.wait(0.2)
+    end
+end)
+
+-- 2. Chargement sécurisé du script (si le lien rencontre un bug, ton jeu ne crash pas)
+task.spawn(function()
+    local success, err = pcall(function()
+        local scriptSource = game:HttpGet("https://raw.githubusercontent.com/NewIceHub/BrookhavenRP/refs/heads/main/Source.lua")
+        if scriptSource then
+            loadstring(scriptSource)()
+        end
+    end)
+    
+    if not success then
+        warn("Impossible de charger le script pour le moment : " .. tostring(err))
+    end
+end)
